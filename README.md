@@ -107,6 +107,14 @@ dsh plugin --profile web add github:xinspark/DSH-Basic-Right-Sidebar#v1.0.0
 
 **子插件自动装齐**：本 bundle 的 `cordis.patch.yml` 同时插入 `dsh-basic-right-sidebar` 与 `dsh-better-session-title` 两行插件。子插件作为 **GitHub git 依赖**声明在 `package.json` 的 `dependencies` 中（锁定 commit SHA，防止上游推送悄悄改变行为）；安装本 bundle 时 pnpm 自动拉取，一条命令装齐。请勿再用 `dsh plugin add dsh-better-session-title` 单独安装（`insert` 是追加语义，会产生重复插件行）。
 
+> **首次安装需要一条 pnpm 安全设置**：pnpm ≥10.6 默认启用 `blockExoticSubdeps`，会拒绝安装带 git 规格**子依赖**的包（本插件的子插件正是 git 依赖），报错形如 `ERR_PNPM_EXOTIC_SUBDEP`。若遇到，在 profile 的 `pnpm-workspace.yaml`（如 `$DSH_HOME/profiles/web/pnpm-workspace.yaml`）末尾加一行，再重跑安装命令即可：
+>
+> ```yaml
+> blockExoticSubdeps: false
+> ```
+>
+> 这是 profile 级的一次性设置（DSH 官方模板本身不含此配置）；本插件是纯 JS、无生命周期脚本，**不需要** `allowBuilds` 放行流程。
+
 - **本地开发（同时改两个插件）**：pnpm 不解析 git 依赖指向的本地改动，因此需把子包作为 **profile 直接依赖**手动链接。**必须用 `--save-dev` 装进 devDependencies**：`dsh plugin` 的 bundle 清单 reconcile 只扫描 `dependencies`，若把子包装进 `dependencies`，下一次任何 `dsh plugin` 命令都会把它自动提升为独立 bundle 层，与父 bundle 插入的同一行重复：
 
   ```sh

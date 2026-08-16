@@ -107,6 +107,14 @@ Then start the web UI: `dsh web` (or `dsh --profile web`). The first `add` initi
 
 **The sub-plugin comes along**: this bundle's `cordis.patch.yml` inserts both the `dsh-basic-right-sidebar` and `dsh-better-session-title` rows. The sub-plugin is declared as a **GitHub git dependency** in `package.json`'s `dependencies` (commit-SHA locked, so upstream pushes can't silently change behavior); pnpm fetches it when you install this bundle — one command, both plugins. Do not `dsh plugin add dsh-better-session-title` separately (`insert` appends, so you would end up with duplicate plugin rows).
 
+> **One-time pnpm security setting required**: pnpm ≥10.6 enables `blockExoticSubdeps` by default, which refuses to install packages that have git-spec **sub-dependencies** (which is exactly how this plugin ships its sub-plugin) — you'd see an error like `ERR_PNPM_EXOTIC_SUBDEP`. If that happens, append one line to the profile's `pnpm-workspace.yaml` (e.g. `$DSH_HOME/profiles/web/pnpm-workspace.yaml`) and re-run the install command:
+>
+> ```yaml
+> blockExoticSubdeps: false
+> ```
+>
+> It is a one-time, profile-level setting (DSH's own template doesn't include it). This plugin is plain JS with no lifecycle scripts, so no `allowBuilds` approval is needed.
+
 - **Local development (editing both plugins)**: pnpm does not see local edits through a git dependency, so add the child as a **direct profile dependency** instead. **Install it with `--save-dev` into devDependencies**: `dsh plugin`'s bundle reconciliation only scans `dependencies`, so a child in `dependencies` would be auto-promoted into its own bundle layer by the next `dsh plugin` command — duplicating the row the parent bundle inserts:
 
   ```sh

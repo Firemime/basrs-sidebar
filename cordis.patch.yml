@@ -5,6 +5,8 @@
 # 子插件：dsh-better-session-title（会话顶栏工作区/会话面包屑）随本 bundle 一并插入。
 # 该包由 package.json 的 dependencies 提供（GitHub 直接分发：git 依赖锁定 commit，
 # 防止上游推送悄悄改变行为；本地开发时可临时改为 file:../dsh-better-session-title）。
+# 注意：pnpm ≥10.6 默认 blockExoticSubdeps=true，会拒绝带 git 子依赖的包——需在 profile 的
+# pnpm-workspace.yaml 加一行 blockExoticSubdeps: false（见 README 安装章节）。
 # 安装本 bundle 后不要再单独 `dsh plugin add dsh-better-session-title`——
 # insert 是追加语义，两个 bundle 各自插入同名行会产生重复插件行。
 - insert:
