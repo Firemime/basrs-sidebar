@@ -1,11 +1,18 @@
 {
-  "name": "basrs-sidebar",
+  "name": "dsh-basic-right-sidebar",
   "version": "1.0.0",
-  "description": "Basic Right Sidebar — a right sidebar plugin for DeepSeek Harness: two-level navigation (Functions / Sessions), workspace/session breadcrumb, session overview with log download, native trajectory view, and configurable topbar decluttering.",
+  "description": "Basic Right Sidebar — a right sidebar plugin for DeepSeek Harness: two-level navigation (Functions / Sessions), session overview with log download, native trajectory view, and configurable topbar decluttering. Ships dsh-better-session-title as a sub-plugin for the workspace/session breadcrumb.",
   "license": "MIT",
+  "dependencies": {
+    "dsh-better-session-title": "github:xinspark/dsh-better-session-title#898fec7f9af49fae50faba52a90d678516140d6a"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/xinspark/DSH-Basic-Right-Sidebar.git"
+  },
+  "homepage": "https://github.com/xinspark/DSH-Basic-Right-Sidebar",
+  "bugs": {
+    "url": "https://github.com/xinspark/DSH-Basic-Right-Sidebar/issues"
   },
   "type": "module",
   "main": "index.js",

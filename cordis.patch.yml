@@ -1,6 +1,14 @@
-# basrs-sidebar 配置层：插入 host + client 双半插件行
-# name 用包名（pnpm link 后从 profile node_modules 解析），与 publish.md 教程一致
+# dsh-basic-right-sidebar 配置层：插入 host + client 双半插件行
+# name 用包名（从 profile node_modules 解析），与官方 publish 文档一致
 # 注意：新增行必须用 insert 列表（顶层 `- id/name` 形式是按 id 覆盖已有行）
+#
+# 子插件：dsh-better-session-title（会话顶栏工作区/会话面包屑）随本 bundle 一并插入。
+# 该包由 package.json 的 dependencies 提供（GitHub 直接分发：git 依赖锁定 commit，
+# 防止上游推送悄悄改变行为；本地开发时可临时改为 file:../dsh-better-session-title）。
+# 安装本 bundle 后不要再单独 `dsh plugin add dsh-better-session-title`——
+# insert 是追加语义，两个 bundle 各自插入同名行会产生重复插件行。
 - insert:
-    - id: basrs-sidebar
-      name: basrs-sidebar
+    - id: dsh-basic-right-sidebar
+      name: dsh-basic-right-sidebar
+    - id: dsh-better-session-title
+      name: dsh-better-session-title
