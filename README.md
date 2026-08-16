@@ -1,5 +1,7 @@
 # Basic Right Sidebar
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 A right sidebar plugin for **DeepSeek Harness**: a two-level navigation column (Functions / Sessions) with panel switching, a workspace/session breadcrumb in the session topbar, session overview with log download, the native trajectory view, and configurable topbar decluttering.
 
 ## Design Philosophy
@@ -72,7 +74,7 @@ dsh plugin --profile web add ./basrs-sidebar
 dsh plugin --profile web add ./basrs-sidebar-1.0.0.tgz
 
 # or straight from git (no build step needed — this plugin ships plain JS)
-dsh plugin --profile web add github:Firemime/basrs-sidebar#<sha>
+dsh plugin --profile web add github:xinspark/basrs-sidebar#<sha>
 ```
 
 Then start the web UI: `dsh web` (or `dsh --profile web`). The first `add` initializes the profile with `@deepseek-ai/dsh-base` automatically.

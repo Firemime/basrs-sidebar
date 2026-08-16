@@ -1,5 +1,7 @@
 # Basic Right Sidebar（基础右侧边栏）
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 面向 **DeepSeek Harness** 的右侧边栏插件：功能区/会话管理双栏导航与面板切换、顶栏工作区/会话面包屑、会话概览与日志下载、原生轨迹视图，以及可配置的顶栏整理。
 
 ## 设计理念
@@ -71,7 +73,7 @@ dsh plugin --profile web add ./basrs-sidebar
 dsh plugin --profile web add ./basrs-sidebar-1.0.0.tgz
 
 # 或直接从 git（纯 JS 包无需构建步骤，无需构建授权）
-dsh plugin --profile web add github:Firemime/basrs-sidebar#<sha>
+dsh plugin --profile web add github:xinspark/basrs-sidebar#<sha>
 ```
 
 然后启动 Web UI：`dsh web`（或 `dsh --profile web`）。首次 `add` 会自动用 `@deepseek-ai/dsh-base` 初始化 profile。
