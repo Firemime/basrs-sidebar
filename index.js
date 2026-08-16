@@ -1,20 +1,20 @@
-// basrs-sidebar host half
+// dsh-basic-right-sidebar host half
 // 提供会话数据接口与设置持久化：
 //   GET  /basrs/session-log-stats  会话日志统计（时间跨度/事件计数/大小/创建时间）
 //   GET  /basrs/todos-last         最后写入的任务快照
-//   GET/POST /bsrs-settings        设置读写（$DSH_HOME/plugins/basrs-sidebar/settings.json）
+//   GET/POST /bsrs-settings        设置读写（$DSH_HOME/plugins/dsh-basic-right-sidebar/settings.json）
 // 后台任务列表无接口：客户端直接读会话快照（jobsBySession），与原生顶栏同源同形。
 //
 // 设置持久化说明：DSH 官方设置线对命名空间有硬编码白名单（api-proxy 的
 // WEB_SETTINGS_NAMESPACES），第三方插件命名空间不在其中——浏览器端 describe 看不到、
 // mutate 会被拒绝（settings-not-exposed）。因此本插件自带持久化端点，客户端 fetch 读写。
-// 另注册 basrs-sidebar 命名空间（无害；DSH 未来若改为 register 即暴露时可立即生效）。
+// 另注册 dsh-basic-right-sidebar 命名空间（无害；DSH 未来若改为 register 即暴露时可立即生效）。
 import z from '@deepseek-ai/schemastery'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
 import { homedir } from 'node:os'
 
-const BSR_SETTINGS_NAMESPACE = 'basrs-sidebar'
+const BSR_SETTINGS_NAMESPACE = 'dsh-basic-right-sidebar'
 // 字段名必须与客户端 bsrSettingsState 完全一致：
 // defaultOpen / hideHeaderExtras（总开关）/ hideLog·hideMode·hideSubagents·hideJobs·hideTabs（可选隐藏项）/ showBreadcrumb
 const bsrSettingsSchema = z.object({
@@ -29,7 +29,7 @@ const bsrSettingsSchema = z.object({
 })
 const BSR_SETTINGS_FILE = join(
   process.env.DSH_HOME ?? join(homedir(), '.dsh'),
-  'plugins', 'basrs-sidebar', 'settings.json',
+  'plugins', 'dsh-basic-right-sidebar', 'settings.json',
 )
 const BSR_SETTINGS_KEYS = [
   'defaultOpen', 'hideHeaderExtras',
@@ -59,7 +59,7 @@ async function writeSettings(value) {
   return cleaned
 }
 
-export const name = 'basrs-sidebar'
+export const name = 'dsh-basic-right-sidebar'
 
 export const inject = ['webServer']
 
@@ -167,7 +167,7 @@ export function apply(ctx) {
     try {
       sctx.settings.register(BSR_SETTINGS_NAMESPACE, bsrSettingsSchema)
     } catch (err) {
-      if (ctx.logger) ctx.logger.warn('basrs-sidebar: settings register failed: %s', err && err.message ? err.message : String(err))
+      if (ctx.logger) ctx.logger.warn('dsh-basic-right-sidebar: settings register failed: %s', err && err.message ? err.message : String(err))
     }
   })
   ctx.effect(() => ctx.webServer.register({
