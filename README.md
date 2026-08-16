@@ -22,19 +22,32 @@ Navigation structure (one-level categories, each with its own panels):
 
 Right sidebar UI in the session view:
 
-Function area / Overview (non-fullscreen)
-![alt text](image-7.png)
-Function area / Trajectory (non-fullscreen)
-![alt text](image-8.png)
-Session management / Overview (non-fullscreen)
-![alt text](image-9.png)
-Function area / Trajectory (fullscreen)
-![alt text](image-10.png)
-Right sidebar collapsed
-![alt text](image-11.png)
-Plugin configuration UI
-![alt text](image-12.png)
-![alt text](image-13.png)
+**Function area / Overview (non-fullscreen)**
+
+![Function area / Overview](docs/screenshots/image-7.png)
+
+**Function area / Trajectory (non-fullscreen)**
+
+![Function area / Trajectory](docs/screenshots/image-8.png)
+
+**Session management / Overview (non-fullscreen)**
+
+![Session management / Overview](docs/screenshots/image-9.png)
+
+**Function area / Trajectory (fullscreen)**
+
+![Function area / Trajectory (fullscreen)](docs/screenshots/image-10.png)
+
+**Right sidebar collapsed**
+
+![Right sidebar collapsed](docs/screenshots/image-11.png)
+
+**Plugin configuration UI**
+
+![Plugin configuration UI](docs/screenshots/image-12.png)
+
+![Plugin configuration UI (continued)](docs/screenshots/image-13.png)
+
 ## Features
 
 - **Two-level navigation** — Functions / Sessions menus switch panels (Overview · Trajectory / Overview).
@@ -59,7 +72,7 @@ dsh plugin --profile web add ./basrs-sidebar
 dsh plugin --profile web add ./basrs-sidebar-1.0.0.tgz
 
 # or straight from git (no build step needed — this plugin ships plain JS)
-dsh plugin --profile web add github:xinspark/basrs-sidebar#<sha>
+dsh plugin --profile web add github:Firemime/basrs-sidebar#<sha>
 ```
 
 Then start the web UI: `dsh web` (or `dsh --profile web`). The first `add` initializes the profile with `@deepseek-ai/dsh-base` automatically.

@@ -19,20 +19,34 @@ Basic Right Sidebar 旨在**仅对 DSH 做 UI 增强**：不引入任何新能�
 | 功能区 | 概览 · 轨迹 |
 
 ## 截图
-会话界面右侧边栏UI展示：
-功能区/概览（非全屏）
-![alt text](image.png)
-功能区/轨迹（非全屏）
-![alt text](image-1.png)
-会话管理/概览（非全屏）
-![alt text](image-2.png)
-功能区/轨迹（全屏）
-![alt text](image-3.png)
-右侧边栏收起
-![alt text](image-4.png)
-插件配置UI
-![alt text](image-5.png)
-![alt text](image-6.png)
+会话界面右侧边栏 UI 展示：
+
+**功能区/概览（非全屏）**
+
+![功能区/概览](docs/screenshots/image.png)
+
+**功能区/轨迹（非全屏）**
+
+![功能区/轨迹](docs/screenshots/image-1.png)
+
+**会话管理/概览（非全屏）**
+
+![会话管理/概览](docs/screenshots/image-2.png)
+
+**功能区/轨迹（全屏）**
+
+![功能区/轨迹（全屏）](docs/screenshots/image-3.png)
+
+**右侧边栏收起**
+
+![右侧边栏收起](docs/screenshots/image-4.png)
+
+**插件配置 UI**
+
+![插件配置 UI](docs/screenshots/image-5.png)
+
+![插件配置 UI（续）](docs/screenshots/image-6.png)
+
 ## 功能特性
 
 - **两级导航** —— 功能区 / 会话管理菜单切换面板（概览 · 轨迹 / 概览）。
@@ -57,7 +71,7 @@ dsh plugin --profile web add ./basrs-sidebar
 dsh plugin --profile web add ./basrs-sidebar-1.0.0.tgz
 
 # 或直接从 git（纯 JS 包无需构建步骤，无需构建授权）
-dsh plugin --profile web add github:xinspark/basrs-sidebar#<sha>
+dsh plugin --profile web add github:Firemime/basrs-sidebar#<sha>
 ```
 
 然后启动 Web UI：`dsh web`（或 `dsh --profile web`）。首次 `add` 会自动用 `@deepseek-ai/dsh-base` 初始化 profile。
